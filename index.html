@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس برومبتات معلم تقني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ومنظّم، فهرس مكتبة مدرسية يثق فيه المعلم
+   IDEA: بطاقات فهرس مكتبة بأدراج ملونة لكل قسم
+   PICTURE: صف أدراج الأقسام بأعدادها، يأخذك كل درج لقسمه
+   COLOUR and TYPE: أسود معلم تقني مع ذهبي الشعار، وخط ريم كوفي للعناوين و IBM Plex للنص
+   LAYOUT: رأس داكن عريض فيه الأدراج، ثم بحث ثابت، ثم الأقسام قوائم مرتبة */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121417);--card:light-dark(#fff,#1b1e22);--ink:light-dark(#16181b,#ecebe7);--mut:light-dark(#5d636b,#a3a8ae);--line:light-dark(#e6e2d8,#2b2f35);--gold:#c9a24a;--goldi:light-dark(#8a6a1f,#e0bf6e);--head:#15171a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--head);color:#f3efe4;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.top-in{max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700}
+.brand svg{flex:none}
+h1{font-family:"Reem Kufi",sans-serif;font-size:clamp(32px,5vw,50px);line-height:1.1;margin:14px 0 8px;text-wrap:balance}
+.lead{color:#c9c4b6;max-width:62ch;margin:0}
+.lead b{color:var(--gold)}
+.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:26px}
+.drawer{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:14px;border-radius:12px;background:#1f2226;border:1px solid #2d3136;text-decoration:none;position:relative;transition:transform .15s,border-color .15s}
+.drawer:hover,.drawer:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.drawer::before{content:"";position:absolute;inset-inline:38%;top:10px;height:5px;border-radius:9px;background:var(--c)}
+.drawer .n{font-family:"Reem Kufi",sans-serif;font-size:34px;line-height:1;color:var(--c);margin-top:12px}
+.drawer .t{font-size:14px;color:#e9e4d6;line-height:1.35}
+.join{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--gold);color:#15171a;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px;min-height:44px}
+.join[hidden]{display:none}
+</style>
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="28" height="22" rx="3" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M3 13h28M12 7v6M22 7v6" stroke="#c9a24a" stroke-width="2"/><rect x="13" y="18" width="8" height="3" rx="1.5" fill="#c9a24a"/></svg>
+    <span>معلم تقني @asiltrain76</span>
+  </div>
+  <h1>فهرس برومبتات معلم تقني</h1>
+  <p class="lead"><b id="total">١٠٨</b> برومبتاً وأداة تعليمية للمعلمين والمعلمات، مرتبة في <b>٧</b> أقسام. تحت كل برومبت رابط تغريدته ورابطه في القناة.</p>
+  <nav class="drawers" id="drawers" aria-label="الأقسام"></nav>
+  <a class="join" id="join" hidden target="_blank" rel="noopener">انضم إلى قناة معلم تقني على تليجرام</a>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:auto;padding:12px max(5vw,16px);display:flex;gap:12px;align-items:center}
+.bar input{flex:1;font:inherit;font-size:16px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.bar input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bar .cnt{color:var(--mut);font-size:14px;white-space:nowrap}
+</style>
+<div class="bar"><div class="bar-in">
+  <input type="search" id="q" placeholder="ابحث باسم البرومبت…" aria-label="بحث">
+  <span class="cnt" id="cnt"></span>
+</div></div>
+
+<style>
+main{max-width:1180px;margin:auto;padding:8px max(5vw,16px) 40px}
+.sec{padding-top:28px}
+.sec h2{display:flex;align-items:center;gap:10px;font-family:"Reem Kufi",sans-serif;font-size:26px;margin:0 0 14px}
+.sec h2 i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.sec h2 small{font-family:"IBM Plex Sans Arabic";font-size:14px;color:var(--mut);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;border-inline-start:4px solid var(--c)}
+.it h3{margin:0;font-size:16px;font-weight:600;line-height:1.5}
+.it h3 span{color:var(--mut);font-weight:500;font-size:13px;margin-inline-end:6px}
+.acts{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.x{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{color:var(--goldi)}
+.btn svg{flex:none}
+.empty{text-align:center;color:var(--mut);padding:50px 0}
+footer{text-align:center;color:var(--mut);padding:10px 16px 36px;font-size:14px}
+footer b{color:var(--goldi)}
+</style>
+<main id="list"></main>
+<footer>البرومبتات الترفيهية والتصاميم على الحساب في إكس<br><b>معلم تقني @asiltrain76</b></footer>
+
+<script>
+{
+/* رابط الانضمام للقناة: يوضع هنا عند فتحها */
+const JOIN = "";
+const CH = "https://t.me/c/3624955599/";
+const XU = "https://x.com/asiltrain76/status/";
+const S = [
+ ["استراتيجيات التدريس","126","#4f8cc9",[["مساعد استراتيجيات التدريس الذكي V2","3","2090389952026595781"],["مولّد «الاستقراء» الذكي","4","2090574852369289423"],["مولّد تدريبات صعوبات التعلم الذكي","5","2091501106547298538"],["«قبل الدرس» المساعد التشخيصي","6","2092393688223617036"],["«قسمها أربع أرباع» مولّد الحصة البصرية المتوازنة","7","2094554153489940702"],["مولّد استراتيجية حوض السمك الذكي","8","2095179767725117888"],["مولّد دورة التعلم الخماسية 5E الذكي","9","2095673437414908173"],["مولّد استراتيجية الكرسي الساخن الذكي","10","2097649662215827857"],["مولّد استراتيجية البطاقات المروحية الذكي","11","2099087957210657166"],["مولّد «عِش الدرس» الذكي","12","2099443522789106054"],["مولّد الفهم القرائي الذكي | أول ١٠ دقائق","13","2099961799185506465"],["مولّد مهارات التفكير العليا الذكي","14","2100349484714881406"],["«آخر ٥ دقائق» السبورة بيدك","15","2100905008610869654"],["مولّد الدرس البصري الذكي | للصم وضعاف السمع","16","2102758502124892320"],["جسر أول ٥ دقائق من الحصة","17","2103567121779499428"],["سؤال ٣٠ ثانية","18","2105796725554164215"],["مهندس الحصة الذكية | النسخة المطورة","19","2107216417216970772"],["«محكمة المفاهيم»","20","2108097682640191533"],["مولّد الدرس التطبيقي الذكي","21","2109606453254242721"],["مولّد درس اللغة الإنجليزية المتوازن الذكي","22","2111068347018121557"],["مولّد تحدي فاينمان الذكي","23","2111424176531640711"],["استراتيجيات التدريس الذكية | نموذج فراير","24","2120846824072229282"]]],
+ ["نظريات التعلم","127","#c9a24a",[["استضف عالماً في حصتك | سكينر","25","2114347285068840979"],["استضف عالماً في حصتك | جان بياجيه","26","2115403447700709879"],["استضف عالماً في حصتك | ماكس فيرتهايمر","27","2116157897176396110"],["استضف عالماً في حصتك | جيروم برونر","28","2117300210766668217"],["استضف عالماً في حصتك | ديفيد أوزوبل","29","2118645508474298385"],["استضف عالماً في حصتك | ليف فيجوتسكي","30","2119429334184149440"],["استضف عالماً في حصتك | جون سويلر","31","2120478733710631361"],["استضف عالماً في حصتك | ألبرت باندورا","32","2121233823996297524"],["استضف عالماً في حصتك | بنجامين بلوم","102","2122925382613549531"],["استضف عالماً في حصتك | جون هاتي","107","2123395584086213026"],["استضف عالماً في حصتك | روبرت غانييه","138","2127178064341655554"],["استضف عالماً في حصتك | كل الحلقات في صفحة وحدة","113","2123499498743746638"],["استضف عالمة في حصتك | ماري باد رو","141","2127646579020435909"],["استضف عالماً في حصتك | إدوارد ثورندايك","142","2129158655790448668"],["استضف عالماً في حصتك | جون فلافيل","143","2129791849397096852"]]],
+ ["أنشطة وألعاب تعليمية","128","#d9653b",[["مولّد الألعاب التعليمية الذكي","33","2086397580720676867"],["مولّد «نظّمها» الذكي","34","2089023951968055763"],["مولّد «صيد الكلمة» الذكي","35","2089303994837389377"],["«وش ناقص؟» أكمل الجزء المفقود","36","2089810528885469238"],["مولّد «قارنها» الذكي","37","2092920896138735738"],["مولّد «تحدي الأبطال» الذكي","38","2093655580715913537"],["منشئ أوراق الأنشطة الذكي","39","2094385235236376885"],["«ثبّتها» مولّد نشاط استذكار القصيدة","40","2096724142342942904"],["«جزّئها» مولّد المسار البصري للدرس","41","2104355410090004875"],["مولّد القوائم المركزة الذكي","42","2113618523243057581"],["مولّد الواقع المعزز التعليمي الذكي","43","2114786076703260802"],["١٠ أفكار أنشطة عبر Microsoft Teams","44","2119468689112121693"],["«مباراة الدرس» | لعبة تعليمية تفاعلية","89","2122179218452681126"],["«سلّم النجوم» | لوحة تعزيز تفاعلية لفصلك","100","2122980522095731198"],["«طريق القمة» | لعبة تعليمية تفاعلية","112","2123758960880533655"],["«خلية الحروف» | لعبة تعليمية تفاعلية","114","2124233263728451827"],["«مولّد الحصص التفاعلية الذكي» | عجلة أسماء وأسئلة تفاعلية","115","2115520458158190936"],["«الحيّة والسلّم» | لعبة تعليمية تفاعلية","116","2116996081170964507"],["«الصناديق الغامضة» | لعبة تعليمية تفاعلية","117","2117899048506061245"],["«سباق التحدي» | مسابقة بين الفرق بدون إنترنت","118","2118264391695061437"],["«أدر وأجب» | لعبة تعليمية تفاعلية","119","2119132991100268616"],["«ماكينة الفشار» | اختيار الطلاب بالفشار","120","2119522020115259721"],["«البحث عن الكنز» | لعبة تعليمية تفاعلية","121","2119726668726067210"],["«المسرح التعليمي» | لعبة تعليمية تفاعلية","122","2120102583511421074"],["«رحلة الصيد» | لعبة صفية تفاعلية","124","2124876440961241492"]]],
+ ["تقويم وأوراق عمل","129","#3e9e7a",[["مصمم الخطط العلاجية الذكي","45","2079984015658860948"],["مولّد أوراق العمل من كتاب الطالب (درساً درساً)","46","2080103036886610152"],["مولّد أوراق العمل الذكي","47","2084474046788354356"],["مصمم سجل متابعة الطلاب","48","2084110106065568070"],["مساعد التقويم (الواجب والاختبار) الذكي","49","2086362977263907325"],["بطاقة المراجعة السريعة","50","2086902866736791805"],["وكيل ورقة العمل | صوّر درسك","137","2127027423073980420"]]],
+ ["ملخصات وخرائط ومحتوى","130","#8a63c6",[["تحضير الدرس بأسلوب الجريدة","51","2079684106141503699"],["محوّل ملفات PDF إلى ملخص بصري","52","2080464091563327500"],["مساعد إعداد البحوث العلمية","53","2082231738269626853"],["مساعد الخرائط الذهنية لكتب عين","54","2082482225153761714"],["مولّد الإثراءات التعليمية الذكي","55","2085277261381410992"],["صفحة الإثراء السريع بالجوال","56","2087120465034641876"],["إنفوجرافيك هوية الكتاب","57","2087491643498762278"],["سبورة الفصل البانورامية","58","2087623510927499380"],["خارطة المفاهيم السريعة على السبورة","59","2087890092882882616"],["مولّد «الملخّص» الذكي","60","2088261873032425580"],["مولّد «دفتر زمان» الذكي","61","2090960764039209022"],["صانع الإنفوجرافيك الاحترافي للأفكار والمعلومات","62","2093080859632976035"],["مولّد الجريدة التعليمية الذكي","63","2106142874920186113"],["مولّد الملزمة المهارية المصوّرة","64","2116257117355331841"]]],
+ ["عروض وتحضير","131","#2f9bb3",[["مصمم العروض التقديمية الذكي","65","2081967476418515240"],["بطاقة «ماذا سنتعلم؟ ماذا تعلمنا؟»","66","2082825531347583350"],["محوّل الصور إلى PowerPoint","67","2084963487952834863"],["محرّك الصور الذكي","68","2111777944104272045"],["محرر الصور الذكي","69","2120224189994959194"],["شرح توليد الصوت بأداة إليفن لابس","133","2124901482944229468"],["مولّد الموشن جرافيك للدرس","135","2126454197164142710"],["شرح وكيل ذكاء اصطناعي AI Agent للمعلم","136","2126667126605787562"]]],
+ ["نشاط طلابي وإدارة مدرسية","132","#c2577f",[["مولّد الإذاعة المدرسية","70","2080551103016431830"],["صانع مطويات المناسبات المدرسية","71","2080920325399736639"],["بطاقة الطالب المستجد","72","2081143394307383330"],["بطاقة الأسبوع التمهيدي","73","2081277295726035024"],["مولّد أغلفة سجلات المواد","74","2083989930565640531"],["مولّد أغلفة السجلات الإدارية","75","2084715247571480980"],["صانع التقارير المصورة (بالقالب)","76","2087663226456584482"],["صانع بطاقات الجماعات المدرسية الذكي","77","2092606148692038011"],["منشئ برامج النشاط الطلابي الاحترافي الذكي","78","2093302768337391947"],["منشئ الورش التدريبية الذكي","79","2094057810589859891"],["مولّد لوحات التعزيز الذكي","80","2097047754866344286"],["صانع التقارير المصورة","81","2080727564474032372"],["منشئ الحقيبة التنفيذية لبرامج النشاط الطلابي","82","2101620004328198343"],["مصمم شرائح الشاشات المدرسية الذكي","83","2105271566434996559"],["مساعد رائد النشاط المستعجل (صور إلى GIF)","84","2105393744904155512"],["مولّد الإعلانات المدرسية الذكي","85","2116542036577067430"],["«منصة التكريم» | مسرح حفلات تكريم المتفوقين","123","2120917708766085343"]]]
+];
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.toLowerCase().replace(/[ًٌٍَُِّْـ«»]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const icX = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 2H21l-7 8 8.2 12h-6.4l-5-7.3L4.9 22H1.7l7.5-8.6L1.3 2h6.6l4.5 6.6L17.8 2zm-1.1 18h1.8L7.4 3.9H5.5L16.7 20z"/></svg>';
+const icT = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.5 1.3z"/></svg>';
+const total = S.reduce((a, s) => a + s[3].length, 0);
+document.getElementById("total").textContent = ar(total);
+document.getElementById("drawers").innerHTML = S.map(([n, id, c, L]) =>
+  `<a class="drawer" href="#s${id}" style="--c:${c}"><span class="n">${ar(L.length)}</span><span class="t">${esc(n)}</span></a>`).join("");
+const join = document.getElementById("join");
+if (JOIN) { join.href = JOIN; join.hidden = false; }
+const list = document.getElementById("list"), cnt = document.getElementById("cnt");
+function render(q) {
+  const nq = norm(q.trim()); let shown = 0;
+  const html = S.map(([n, id, c, L]) => {
+    const items = L.map((x, i) => [x, i]).filter(([x]) => !nq || norm(x[0]).includes(nq));
+    shown += items.length;
+    if (!items.length) return "";
+    return `<section class="sec" id="s${id}" style="--c:${c}"><h2><i></i>${esc(n)} <small>${ar(L.length)} برومبت</small></h2><ul class="grid">` +
+      items.map(([x, i]) => `<li class="it"><h3><span>${ar(i + 1)}</span>${esc(x[0])}</h3><div class="acts">` +
+        `<a class="btn x" href="${XU}${x[2]}" target="_blank" rel="noopener">${icX} التغريدة</a>` +
+        `<a class="btn tg" href="${CH}${x[1]}" target="_blank" rel="noopener">${icT} في القناة</a></div></li>`).join("") +
+      `</ul></section>`;
+  }).join("");
+  list.innerHTML = html || '<p class="empty">ما فيه برومبت بهذا الاسم</p>';
+  cnt.textContent = nq ? `${ar(shown)} من ${ar(total)}` : `${ar(total)} برومبت`;
+}
+document.getElementById("q").addEventListener("input", e => render(e.target.value));
+render("");
+}
+</script>
+</body>
+</html>
